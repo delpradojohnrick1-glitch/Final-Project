@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAPA PARA SA LAHAT: Open Maps for Open Communities</title>
+<meta name="claude:search" content="Community website for an open mapping advocacy. Youth and community mappers log in, upload map data (KML, CSV, shapefile, GeoTIFF, LAS) and download data shared by others. Navy and orange design with a dotted world map banner.">
+<style>
+:root{--bg:#273A59;--surface:rgba(255,255,255,.08);--ink:#FFFFFF;--muted:rgba(255,255,255,.78);--brand:#F58700;--accent:#F58700;--red:#FFFFFF;--line:rgba(255,255,255,.22);--map:#1f3050;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;cursor:pointer}
+nav a{color:var(--muted);text-decoration:none;margin-right:16px;font-size:.95rem}
+nav a:hover{color:var(--brand)}nav a.on{color:var(--brand);font-weight:700}
+#acct{display:flex;align-items:center;gap:10px}.who{font-size:.9rem;color:var(--muted)}
+.page{display:none}.page.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero{padding:56px 0 48px}
+.tag{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 13px;font-size:.82rem;color:var(--brand);font-weight:600}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.06;margin:16px 0 8px}
+h1 em{color:var(--brand);font-style:normal;display:block;font-size:.5em;margin-top:8px}
+h2{font-family:Georgia,serif;font-size:1.9rem;margin:28px 0 8px}
+h3.sub{font-family:Georgia,serif;margin:32px 0 0;font-size:1.3rem}
+.lead{font-size:1.12rem;color:var(--muted);max-width:640px}
+.btn{display:inline-block;background:var(--brand);color:#273A59;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 13px;font-size:.9rem}.btn.big{padding:16px 36px;font-size:1.15rem;border-radius:14px}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:default}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:6px 0 4px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.ico{font-size:1.6rem}
+.ws{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr;gap:10px}@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+.fld{width:100%;margin-top:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}.fgrid .fld{margin-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.msg{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.3em}
+.hubs a{color:var(--brand);font-weight:600;text-decoration:none}.hubs a:hover{text-decoration:underline}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
+.steps li{counter-increment:s;padding:10px 0 10px 48px;position:relative;color:var(--muted)}
+.steps li b{color:var(--ink)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#273A59;font-weight:800;display:grid;place-items:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:#273A59;border:1px solid var(--line);border-radius:18px;padding:24px;width:100%;max-width:400px;max-height:92vh;overflow:auto;position:relative}
+.mbox h2{margin-top:0}.x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.soc{width:100%;margin-top:10px;text-align:center}.fb{background:var(--accent)}.gg{background:#FFFFFF;color:#273A59}
+.or{text-align:center;color:var(--muted);font-size:.85rem;margin:16px 0 0}
+.banner{position:relative;overflow:hidden;min-height:210px;background:#1f3050;border-bottom:3px solid var(--accent)}
+.banner svg{position:absolute;inset:0;width:100%;height:100%}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(39,58,89,.92),rgba(39,58,89,0) 60%);pointer-events:none}
+.banner .wrap{position:relative;z-index:1}
+.fld option{color:#273A59;background:#FFFFFF}
+.pv{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--map);border:1px solid var(--line)}
+.pv .gm,.pv svg{position:absolute;inset:0;width:100%;height:100%}.pv .gm{display:none}
+footer{padding:36px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="banner"><svg id="wm" viewBox="0 0 720 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="wrap">
+<header>
+  <div class="logo" id="logo">🗺️ MAPA PARA SA LAHAT</div>
+  <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#contribute">Upload</a><a href="#library">Download</a><a href="#how">How it works</a></nav>
+  <div id="acct"></div>
+</header>
+</div></div>
+<div class="wrap">
+
+<div class="hero page" id="home">
+  <span class="tag">Open data · Open source · Open to everyone</span>
+  <h1>MAPA PARA SA LAHAT<em>Open Maps for Open Communities</em></h1>
+  <p class="lead">Free access to map data for the youth and community mappers, and a place to share what you map, so every community can map its own area.</p>
+  <div class="cta"><a class="btn big" href="#contribute">⬆ Upload</a><a class="btn big alt" href="#library">⬇ Download</a></div>
+</div>
+
+<section class="page" id="about">
+  <h2>About the advocacy</h2>
+  <p class="lead">Every community knows its own streets, waterways, homes and risks best. But map data is often hard to find, expensive, or kept by only a few people.</p>
+  <p class="lead"><em>Mapa para sa lahat</em> is an open map and data advocacy. Our goal is to make sure that:</p>
+  <div class="grid">
+    <div class="card"><div class="ico">📥</div><h3>The youth and community mappers can access data</h3><p>Maps and datasets such as KML, CSV, shapefile, GeoTIFF and LAS, free to download and use.</p></div>
+    <div class="card"><div class="ico">📤</div><h3>Anyone can share what they map</h3><p>Students, volunteers and local groups upload data for others to use and improve.</p></div>
+    <div class="card"><div class="ico">🏘️</div><h3>Communities can map their own areas</h3><p>With open data, barangays can plan better, prepare for hazards, and make their needs visible.</p></div>
+  </div>
+  <p class="lead" style="margin-top:20px">When we share maps openly, everyone benefits. Together we can build a map that belongs to everyone: <em>Mapa para sa lahat</em>.</p>
+</section>
+
+<section class="page" id="contribute">
+  <h2>Upload your data</h2>
+  <p class="lead">Share KML, CSV, shapefile (zip all parts together: .shp, .shx, .dbf, .prj), GeoTIFF, LAS/LAZ or GeoJSON. Upload the file, or paste a link to where it’s hosted, such as Google Drive, GitHub or Zenodo. Large rasters and point clouds are best shared as links.</p>
+  <div class="card" id="gate" style="margin-top:16px">🔒 Please log in or sign up to upload. <button class="btn sm" id="gateBtn" style="margin-left:8px">Log in / Sign up</button></div>
+  <div class="ws">
+    <div class="fgrid"><input class="fld" id="dTitle" maxlength="120" placeholder="Dataset title (e.g. Flood-prone areas, Barangay …)"><select class="fld" id="dFmt"></select></div>
+    <input class="fld" id="dDesc" maxlength="300" placeholder="Short description: area, year, source, license">
+    <input class="fld" id="dUrl" placeholder="Link to the data (https://…). Optional if you upload a file">
+    <div class="row"><label class="btn sm alt">Choose file<input id="dFile" type="file" accept=".kml,.kmz,.csv,.zip,.shp,.tif,.tiff,.las,.laz,.geojson,.json" hidden></label><span class="msg" id="dFileName" style="margin:0"></span><button class="btn sm" id="dSubmit">⬆ Upload dataset</button></div>
+    <div class="msg" id="uMsg"></div>
+  </div>
+  <div class="ws" id="pvUW" style="display:none"><div class="row" style="margin:0 0 8px;justify-content:space-between"><b id="pvUT">Preview</b><span class="msg" id="pvUN" style="margin:0"></span></div><div class="pv" id="pvUB"><div class="gm"></div><svg viewBox="0 0 800 450"></svg></div></div>
+</section>
+
+<section class="page" id="library">
+  <h2>Download data</h2>
+  <p class="lead">Browse maps and datasets shared by the community, and use them for your own mapping.</p>
+  <div class="row"><select class="fld" id="libFmt" style="width:auto;margin:0"></select><input class="fld" id="libQ" placeholder="Search datasets…" style="flex:1;min-width:180px;margin:0"></div>
+  <div class="msg" id="lMsg"></div>
+  <div class="ws" id="pvDW" style="display:none"><div class="row" style="margin:0 0 8px;justify-content:space-between"><b id="pvDT">Preview</b><span class="msg" id="pvDN" style="margin:0"></span></div><div class="pv" id="pvDB"><div class="gm"></div><svg viewBox="0 0 800 450"></svg></div></div>
+  <div class="grid" id="lib"></div>
+  <h3 class="sub">Open data hubs</h3>
+  <div class="grid hubs">
+    <div class="card"><a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a><p>The free, editable map of the world.</p></div>
+    <div class="card"><a href="https://www.hotosm.org" target="_blank" rel="noopener noreferrer">Humanitarian OpenStreetMap Team ↗</a><p>Community mapping for disaster and development.</p></div>
+    <div class="card"><a href="https://data.humdata.org" target="_blank" rel="noopener noreferrer">Humanitarian Data Exchange ↗</a><p>Open humanitarian datasets by country.</p></div>
+    <div class="card"><a href="https://download.geofabrik.de" target="_blank" rel="noopener noreferrer">Geofabrik downloads ↗</a><p>OpenStreetMap extracts, including shapefiles, by region.</p></div>
+    <div class="card"><a href="https://opentopography.org" target="_blank" rel="noopener noreferrer">OpenTopography ↗</a><p>High-resolution topography: LiDAR (LAS) and DEMs.</p></div>
+    <div class="card"><a href="https://qgis.org" target="_blank" rel="noopener noreferrer">QGIS ↗</a><p>Free desktop GIS to open and edit the data you download.</p></div>
+  </div>
+</section>
+
+<section class="page" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Collect.</b> Gather places, boundaries or routes your community cares about.</li>
+    <li><b>Log in &amp; upload.</b> Sign up with Facebook, Gmail or your mobile number, then add your file or link.</li>
+    <li><b>Share.</b> Your dataset appears in the library for everyone.</li>
+    <li><b>Download &amp; reuse.</b> Anyone can download, improve and build on it, and the cycle continues.</li>
+  </ol>
+</section>
+
+<footer>Mapa para sa lahat: Open Maps for Open Communities · Data shared openly, made by communities.</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Log in or sign up">
+  <div class="mbox">
+    <button class="x" id="mx" aria-label="Close">✕</button>
+    <h2>Log in or sign up</h2>
+    <p class="msg" style="margin-top:0">Choose how you’d like to continue.</p>
+    <input class="fld" id="aName" placeholder="Your name (optional)">
+    <button class="btn soc fb" data-p="facebook">Continue with Facebook</button>
+    <button class="btn soc gg" data-p="google">Continue with Gmail</button>
+    <div class="or">or use your contact number</div>
+    <input class="fld" id="aPhone" type="tel" placeholder="Mobile number, e.g. 09171234567">
+    <div class="row"><button class="btn sm" id="aSend">Send code</button></div>
+    <div id="aCodeBox" style="display:none"><input class="fld" id="aCode" inputmode="numeric" placeholder="6-digit code"><div class="row"><button class="btn sm" id="aVerify">Verify &amp; continue</button></div></div>
+    <div id="recaptcha"></div>
+    <div class="msg" id="aMsg"></div>
+    <p class="msg" id="aMode"></p>
+  </div>
+</div>
+
+<script>
+/* OPTIONAL: real sign-in. Paste your Firebase web config below to turn on real
+   Facebook, Gmail and SMS login, e.g. {apiKey:'…',authDomain:'…',projectId:'…',appId:'…'}
+   Enable the Facebook, Google and Phone providers in the Firebase console.
+   Leave it as null to use demo mode (sign-in is simulated on this device only). */
+var FIREBASE_CONFIG=null;
+
+/* OPTIONAL: Google satellite basemap for the previews. Create a Google Maps JavaScript API key
+   (console.cloud.google.com), restrict it to your website address, and paste it below.
+   Without a key the previews still work on a simple map without the satellite imagery. */
+var GOOGLE_MAPS_KEY=null;
+
+(function(){
+function g(i){return document.getElementById(i)}
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* dotted world map banner: each [start,end] is a run of land cells (5 degrees each), rows from 80N to 55S */
+var M=[[[12,21],[26,32],[40,45],[55,57]],[[10,21],[24,33],[40,42],[48,50],[54,70]],[[3,8],[9,24],[26,32],[39,45],[46,72]],[[2,24],[26,28],[31,33],[37,72]],[[2,24],[27,29],[35,35],[37,72]],[[9,24],[34,36],[38,68]],[[10,24],[25,26],[34,36],[36,66]],[[11,25],[34,66]],[[11,25],[34,65]],[[12,24],[33,38],[43,65]],[[12,23],[32,64]],[[13,18],[20,21],[32,63]],[[14,22],[32,47],[50,53],[56,58],[60,60]],[[17,19],[22,24],[32,47],[50,52],[56,58],[60,60]],[[19,25],[32,46],[50,52],[56,58],[60,61]],[[20,28],[34,45],[55,57],[58,60],[62,63]],[[20,29],[37,46],[55,57],[58,60],[62,65]],[[21,29],[38,46],[55,58],[62,66]],[[21,29],[39,46],[61,61],[63,66]],[[22,28],[39,46],[61,64]],[[22,28],[39,46],[58,66]],[[22,27],[39,44],[58,66]],[[22,26],[39,43],[58,66]],[[22,25],[40,42],[59,65],[71,71]],[[22,24],[65,65],[70,71]],[[22,23],[69,70]],[[21,23]],[[22,23]]];
+(function(){var h='';M.forEach(function(row,ri){row.forEach(function(rg){for(var c=rg[0];c<=rg[1];c++){var o=(c*7+ri*3)%11===0;h+='<circle cx="'+(c*10+5)+'" cy="'+(ri*10+5)+'" r="3.4" fill="'+(o?'#F58700':'#FFFFFF')+'" opacity="'+(o?1:.45)+'"/>'}})});g('wm').innerHTML=h})();
+var FORMATS=['KML','CSV','Shapefile (zip)','GeoTIFF','LAS/LAZ','GeoJSON','Other'];
+var EXT={kml:'KML',kmz:'KML',csv:'CSV',zip:'Shapefile (zip)',shp:'Shapefile (zip)',tif:'GeoTIFF',tiff:'GeoTIFF',las:'LAS/LAZ',laz:'LAS/LAZ',geojson:'GeoJSON',json:'GeoJSON'};
+FORMATS.forEach(function(f){var o=mk('option',null,f);g('dFmt').appendChild(o);g('libFmt').appendChild(o.cloneNode(true))});
+var all=mk('option',null,'All formats');all.value='';g('libFmt').insertBefore(all,g('libFmt').firstChild);g('libFmt').value='';
+
+/* ---------- tabs ---------- */
+var PAGES=['home','about','contribute','library','how'];
+function route(){
+  var h=(location.hash||'').slice(1);if(PAGES.indexOf(h)<0)h='home';
+  PAGES.forEach(function(p){g(p).classList.toggle('active',p===h)});
+  document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+g('logo').onclick=function(){location.hash='home'};
+
+/* ---------- login / sign up ---------- */
+var user=null,fb=false,conf=null;
+try{user=JSON.parse(localStorage.getItem('mpsl_user')||'null')}catch(e){}
+function amsg(t){g('aMsg').textContent=t}
+function openM(){g('modal').classList.add('open')}
+function closeM(){g('modal').classList.remove('open')}
+function saveUser(u){user=u;try{u?localStorage.setItem('mpsl_user',JSON.stringify(u)):localStorage.removeItem('mpsl_user')}catch(e){}closeM();drawAcct()}
+function drawAcct(){
+  var a=g('acct');a.textContent='';
+  if(user){a.appendChild(mk('span','who','👤 '+user.name));var b=mk('button','btn sm alt','Log out');b.onclick=function(){if(fb)firebase.auth().signOut();saveUser(null)};a.appendChild(b)}
+  else{var l=mk('button','btn sm','Log in / Sign up');l.onclick=openM;a.appendChild(l)}
+  g('gate').style.display=user?'none':'block';
+}
+function ld(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function initFb(){
+  await ld('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+  await ld('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+  firebase.initializeApp(FIREBASE_CONFIG);fb=true;
+  firebase.auth().onAuthStateChanged(function(u){if(u)saveUser({name:u.displayName||u.phoneNumber||u.email||'Mapper',via:'firebase'})});
+}
+function modeText(){g('aMode').textContent=fb?'':'Demo mode: sign-in is simulated on this device only. Add a Firebase config in the page’s script to enable real Facebook, Gmail and SMS login.';g('aName').style.display=fb?'none':'block'}
+document.querySelectorAll('.soc').forEach(function(b){b.onclick=async function(){
+  var p=b.getAttribute('data-p');
+  try{
+    if(fb){await firebase.auth().signInWithPopup(p==='google'?new firebase.auth.GoogleAuthProvider():new firebase.auth.FacebookAuthProvider());return}
+    saveUser({name:g('aName').value.trim()||(p==='google'?'Gmail user':'Facebook user'),via:p+' (demo)'});
+  }catch(e){amsg('Sign-in failed: '+(e&&e.message||'error'))}
+}});
+g('aSend').onclick=async function(){
+  var n=g('aPhone').value.replace(/[\s-]/g,'');if(/^0\d{10}$/.test(n))n='+63'+n.slice(1);
+  if(!/^\+\d{10,14}$/.test(n)){amsg('Enter a valid mobile number, e.g. 09171234567 or +639171234567.');return}
+  try{
+    if(fb){window.rv=window.rv||new firebase.auth.RecaptchaVerifier('recaptcha',{size:'invisible'});conf=await firebase.auth().signInWithPhoneNumber(n,window.rv)}
+    g('aCodeBox').style.display='block';amsg(fb?'We sent a code by SMS.':'Demo mode: enter the code 123456.');
+  }catch(e){amsg('Could not send the code: '+(e&&e.message||'error'))}
+};
+g('aVerify').onclick=async function(){
+  var c=g('aCode').value.trim();
+  try{
+    if(fb){await conf.confirm(c);return}
+    if(c==='123456')saveUser({name:g('aName').value.trim()||g('aPhone').value.trim(),via:'phone (demo)'});else amsg('That code isn’t right.');
+  }catch(e){amsg('Verification failed. Check the code and try again.')}
+};
+g('mx').onclick=closeM;g('gateBtn').onclick=openM;
+g('modal').addEventListener('click',function(e){if(e.target===g('modal'))closeM()});
+
+/* ---------- map preview ---------- */
+var gmState=0,previews=[];
+function gmReady(){
+  if(!GOOGLE_MAPS_KEY||gmState===-1)return Promise.resolve(false);
+  if(gmState===2)return Promise.resolve(true);
+  window.gm_authFailure=function(){gmState=-1;previews.forEach(function(p){p.redraw()})};
+  return ld('https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GOOGLE_MAPS_KEY)).then(function(){gmState=2;return true}).catch(function(){gmState=-1;return false});
+}
+function coordsOf(o,acc){
+  if(!o)return acc;
+  if(o.type==='GeometryCollection'){o.geometries.forEach(function(x){coordsOf(x,acc)});return acc}
+  (function w(c){if(typeof c[0]==='number')acc.push(c);else c.forEach(w)})(o.coordinates||[]);return acc;
+}
+function normalize(o){
+  if(o.type==='FeatureCollection')return o;
+  if(o.type==='Feature')return {type:'FeatureCollection',features:[o]};
+  if(o.type&&o.coordinates)return {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:o}]};
+  throw new Error('Not valid GeoJSON.');
+}
+function parseCSV(txt){
+  var rows=[],cur=[],v='',q=false;
+  for(var i=0;i<txt.length;i++){var ch=txt[i];
+    if(q){if(ch==='"'&&txt[i+1]==='"'){v+='"';i++}else if(ch==='"')q=false;else v+=ch}
+    else if(ch==='"')q=true;else if(ch===','){cur.push(v);v=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;cur.push(v);v='';if(cur.some(Boolean))rows.push(cur);cur=[]}
+    else v+=ch}
+  cur.push(v);if(cur.some(Boolean))rows.push(cur);
+  var h=(rows.shift()||[]).map(function(x){return x.trim().toLowerCase()});
+  var la=h.findIndex(function(x){return ['lat','latitude','y'].indexOf(x)>-1}),lo=h.findIndex(function(x){return ['lon','lng','long','longitude','x'].indexOf(x)>-1});
+  if(la<0||lo<0)throw new Error('CSV needs lat and lon columns to be shown on a map.');
+  var feats=[];rows.forEach(function(r){
+    var a=parseFloat(r[la]),o=parseFloat(r[lo]);if(isNaN(a)||isNaN(o))return;
+    var pr={};h.forEach(function(k,j){if(j!==la&&j!==lo)pr[k]=r[j]});
+    feats.push({type:'Feature',properties:pr,geometry:{type:'Point',coordinates:[o,a]}});
+  });
+  return {type:'FeatureCollection',features:feats};
+}
+function parseKML(txt){
+  var d=new DOMParser().parseFromString(txt,'text/xml');
+  if(d.querySelector('parsererror'))throw new Error('Invalid KML file.');
+  function cs(s){return s.trim().split(/\s+/).map(function(p){var a=p.split(',');return [parseFloat(a[0]),parseFloat(a[1])]}).filter(function(c){return !isNaN(c[0])&&!isNaN(c[1])})}
+  function each(n,t,f){Array.prototype.forEach.call(n.getElementsByTagName(t),f)}
+  var feats=[];
+  each(d,'Placemark',function(pm){
+    var nm=pm.getElementsByTagName('name')[0],pr={name:nm?nm.textContent:''},gs=[];
+    each(pm,'Point',function(p){var c=cs(p.getElementsByTagName('coordinates')[0].textContent);if(c[0])gs.push({type:'Point',coordinates:c[0]})});
+    each(pm,'LineString',function(p){var c=cs(p.getElementsByTagName('coordinates')[0].textContent);if(c.length>1)gs.push({type:'LineString',coordinates:c})});
+    each(pm,'Polygon',function(p){var rs=[];each(p,'coordinates',function(k){var c=cs(k.textContent);if(c.length>2)rs.push(c)});if(rs.length)gs.push({type:'Polygon',coordinates:rs})});
+    gs.forEach(function(gg){feats.push({type:'Feature',properties:pr,geometry:gg})});
+  });
+  return {type:'FeatureCollection',features:feats};
+}
+function parseGeoText(txt,name){
+  var e=name.split('.').pop().toLowerCase();
+  if(e==='csv')return parseCSV(txt);
+  if(e==='kml')return parseKML(txt);
+  if(e==='geojson'||e==='json')return normalize(JSON.parse(txt));
+  throw new Error('This format can’t be previewed.');
+}
+function mkPreview(p){
+  var wrap=g(p+'W'),box=g(p+'B'),gm=box.querySelector('.gm'),svg=box.querySelector('svg'),map=null,cur=null,ttl='',self={};
+  function drawSvg(fc){
+    var pts=coordsOf({type:'GeometryCollection',geometries:fc.features.map(function(f){return f.geometry}).filter(Boolean)},[]);
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    pts.forEach(function(c){if(c[0]<x0)x0=c[0];if(c[0]>x1)x1=c[0];if(c[1]<y0)y0=c[1];if(c[1]>y1)y1=c[1]});
+    var px=Math.max((x1-x0)*.1,.002),py=Math.max((y1-y0)*.1,.002);x0-=px;x1+=px;y0-=py;y1+=py;
+    var w=x1-x0,h=y1-y0,s=Math.min(800/w,450/h),ox=(800-w*s)/2,oy=(450-h*s)/2;
+    function P(c){return [ox+(c[0]-x0)*s,oy+(y1-c[1])*s]}
+    function pth(a,z){return a.map(function(c,i){var q=P(c);return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('')+(z?'Z':'')}
+    var C='#F58700';
+    function dr(o){
+      if(!o)return '';var t=o.type,c=o.coordinates,r='';
+      if(t==='Point'){var q=P(c);r='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="6" fill="'+C+'" stroke="#fff" stroke-width="2"/>'}
+      else if(t==='MultiPoint')c.forEach(function(k){r+=dr({type:'Point',coordinates:k})});
+      else if(t==='LineString')r='<path d="'+pth(c)+'" fill="none" stroke="'+C+'" stroke-width="3" stroke-linejoin="round"/>';
+      else if(t==='MultiLineString')c.forEach(function(k){r+=dr({type:'LineString',coordinates:k})});
+      else if(t==='Polygon')r='<path d="'+c.map(function(k){return pth(k,1)}).join('')+'" fill="'+C+'" fill-opacity=".3" stroke="'+C+'" stroke-width="2" fill-rule="evenodd"/>';
+      else if(t==='MultiPolygon')c.forEach(function(k){r+=dr({type:'Polygon',coordinates:k})});
+      else if(t==='GeometryCollection')o.geometries.forEach(function(k){r+=dr(k)});
+      return r;
+    }
+    var grid='';for(var i=1;i<8;i++)grid+='<line x1="'+i*100+'" y1="0" x2="'+i*100+'" y2="450" stroke="currentColor" opacity=".07"/>';
+    for(i=1;i<5;i++)grid+='<line x1="0" y1="'+i*90+'" x2="800" y2="'+i*90+'" stroke="currentColor" opacity=".07"/>';
+    svg.innerHTML=grid+fc.features.map(function(f){return dr(f.geometry)}).join('');
+  }
+  self.show=async function(fc,title){
+    cur=fc;ttl=title;wrap.style.display='block';g(p+'T').textContent=title;
+    var n=fc.features.length,ok=await gmReady();
+    if(ok&&gmState===2){
+      svg.style.display='none';gm.style.display='block';
+      if(!map){map=new google.maps.Map(gm,{mapTypeId:'satellite',streetViewControl:false});map.data.setStyle({strokeColor:'#ffd54a',fillColor:'#ffd54a',fillOpacity:.3,strokeWeight:3})}
+      map.data.forEach(function(f){map.data.remove(f)});map.data.addGeoJson(fc);
+      var b=new google.maps.LatLngBounds(),pts=coordsOf({type:'GeometryCollection',geometries:fc.features.map(function(f){return f.geometry}).filter(Boolean)},[]);
+      pts.forEach(function(c){b.extend({lat:c[1],lng:c[0]})});
+      google.maps.event.trigger(map,'resize');map.fitBounds(b);
+      if(pts.length===1)google.maps.event.addListenerOnce(map,'idle',function(){map.setZoom(16)});
+      g(p+'N').textContent=n+' feature(s) · Google satellite';
+    }else{
+      gm.style.display='none';svg.style.display='block';drawSvg(fc);
+      g(p+'N').textContent=n+' feature(s) · '+(GOOGLE_MAPS_KEY?'simple preview':'satellite needs a Google Maps key');
+    }
+  };
+  self.hide=function(){wrap.style.display='none'};
+  self.redraw=function(){if(cur)self.show(cur,ttl)};
+  previews.push(self);return self;
+}
+var pvU=mkPreview('pvU'),pvD=mkPreview('pvD');
+function previewFile(f){
+  if(!f){pvU.hide();return}
+  var e=f.name.split('.').pop().toLowerCase();
+  if(['csv','kml','geojson','json'].indexOf(e)<0){pvU.hide();g('dFileName').textContent=f.name+' (no preview for this format)';return}
+  if(f.size>8*1024*1024){pvU.hide();g('dFileName').textContent=f.name+' (too large to preview)';return}
+  var r=new FileReader();
+  r.onload=function(){try{var fc=parseGeoText(r.result,f.name);if(!fc.features.length)throw new Error('No features found.');umsg('');pvU.show(fc,'Preview: '+f.name)}catch(er){pvU.hide();umsg('Preview not available: '+er.message)}};
+  r.readAsText(f);
+}
+async function loadText(x){
+  var u=x.url||'';
+  if(x.kind==='data'){
+    var i=u.indexOf(','),meta=u.slice(0,i),body=u.slice(i+1);
+    return meta.indexOf(';base64')>-1?new TextDecoder().decode(Uint8Array.from(atob(body),function(c){return c.charCodeAt(0)})):decodeURIComponent(body);
+  }
+  return (await fetch(u)).text();
+}
+async function previewItem(x){
+  var lm=g('lMsg');lm.textContent='';
+  var nm=(x.fname||x.url||'').split('?')[0],ext=nm.split('.').pop().toLowerCase();
+  if(['Shapefile (zip)','GeoTIFF','LAS/LAZ'].indexOf(x.format)>-1||['zip','shp','tif','tiff','las','laz','kmz'].indexOf(ext)>-1){pvD.hide();lm.textContent='Preview isn’t available for this format. Download it and open it in QGIS.';return}
+  try{
+    var e2=['csv','kml','geojson','json'].indexOf(ext)>-1?ext:(x.format==='CSV'?'csv':x.format==='KML'?'kml':'json');
+    var fc=parseGeoText(await loadText(x),'f.'+e2);
+    if(!fc.features.length)throw new Error('No features found.');
+    await pvD.show(fc,'Preview: '+(x.title||'dataset'));
+    g('pvDW').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){pvD.hide();lm.textContent='Couldn’t preview this dataset here'+(x.kind==='link'?' (the website may block it). Use Open link instead.':': '+(e&&e.message||'error'))}
+}
+
+/* ---------- shared library ---------- */
+var inClaude=!!(window.claude&&claude.use),db=null,items=[],canAdmin=true,LS='mpsl_lib';
+function umsg(t){g('uMsg').textContent=t}
+function uid(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function localSave(){try{localStorage.setItem(LS,JSON.stringify(items));return true}catch(e){return false}}
+async function initLib(){
+  if(inClaude){try{db=await claude.use('db');var u=await claude.use('user');canAdmin=u?await u.canEdit():false}catch(e){}}
+  if(db){db.collection('datasets').orderBy('ts','desc').limit(100).onSnapshot(function(s){
+    items=s.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x});drawLib();
+  },function(){umsg('Could not load the library.')});
+  }else{try{items=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){items=[]}drawLib()}
+}
+async function addItem(o){
+  if(db){await db.collection('datasets').doc(uid()).set(o);return}
+  o.id=uid();items.unshift(o);if(!localSave()){items.shift();throw new Error('Browser storage is full. Please paste a link instead.')}drawLib();
+}
+function delItem(x){
+  if(db){db.collection('datasets').doc(x.id).delete().catch(function(){umsg('Could not remove it.')});return}
+  items=items.filter(function(i){return i.id!==x.id});localSave();drawLib();
+}
+async function getFile(x){
+  try{var d=await claude.use('downloads');var b=await (await fetch(x.url)).blob();
+    if(d){await d.save({filename:x.fname||((x.title||'dataset')+'.txt'),data:b});return}}
+  catch(e){if(e&&e.code==='declined')return}
+  window.open(x.url,'_blank','noopener');
+}
+function drawLib(){
+  var box=g('lib');box.textContent='';
+  var f=g('libFmt').value,q=g('libQ').value.toLowerCase();
+  var list=items.filter(function(x){return (!f||x.format===f)&&(!q||((x.title||'')+' '+(x.desc||'')).toLowerCase().indexOf(q)>-1)});
+  if(!list.length){box.appendChild(mk('p','msg',items.length?'No datasets match your search.':'No shared datasets yet. Be the first to upload one.'));return}
+  list.forEach(function(x){
+    var c=mk('div','card');c.appendChild(mk('span','tag',x.format||'Data'));
+    c.appendChild(mk('h3',null,x.title||'Untitled'));if(x.desc)c.appendChild(mk('p',null,x.desc));
+    if(x.by)c.appendChild(mk('p','msg','Shared by '+x.by));
+    var r=mk('div','row'),u=typeof x.url==='string'?x.url:'';
+    if(x.kind==='upload'&&(u.indexOf('/_blob/')===0||/^https:\/\//i.test(u))){var b=mk('button','btn sm','⬇ Download');b.onclick=function(){getFile(x)};r.appendChild(b)}
+    else if(x.kind==='data'&&u.indexOf('data:')===0){var a=mk('a','btn sm','⬇ Download');a.href=u;a.download=x.fname||'dataset';r.appendChild(a)}
+    else if(/^https:\/\//i.test(u)){var l=mk('a','btn sm','🔗 Open link');l.href=u;l.target='_blank';l.rel='noopener noreferrer';r.appendChild(l)}
+    var pv=mk('button','btn sm alt','👁 Preview');pv.onclick=function(){previewItem(x)};r.appendChild(pv);
+    if(canAdmin){var d=mk('button','btn sm alt','Remove');d.onclick=function(){delItem(x)};r.appendChild(d)}
+    c.appendChild(r);box.appendChild(c);
+  });
+}
+function readData(file){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsDataURL(file)})}
+g('dFile').onchange=function(){var f=this.files[0];g('dFileName').textContent=f?f.name:'';if(f){var e=f.name.split('.').pop().toLowerCase();if(EXT[e])g('dFmt').value=EXT[e]}previewFile(f)};
+g('dSubmit').onclick=async function(){
+  if(!user){openM();return}
+  var t=g('dTitle').value.trim(),u=g('dUrl').value.trim(),file=g('dFile').files[0],kind='link',fname='';
+  if(!t){umsg('Add a title first.');return}
+  if(!file&&!/^https:\/\//i.test(u)){umsg('Add a file, or a link starting with https://');return}
+  g('dSubmit').disabled=true;umsg('Uploading…');
+  try{
+    if(file){
+      fname=file.name;
+      if(db){if(file.size>20*1024*1024)throw new Error('Files over 20 MB are too large. Host it and paste a link.');var as=await claude.use('assets');if(!as)throw new Error('uploads need contributor access');u=(await as.upload(file)).url;kind='upload'}
+      else{if(file.size>900*1024)throw new Error('Files over 900 KB can’t be kept in the browser. Paste a link instead.');u=await readData(file);kind='data'}
+    }
+    await addItem({title:t,format:g('dFmt').value,desc:g('dDesc').value.trim(),url:u,kind:kind,fname:fname,by:user.name,ts:Date.now()});
+    ['dTitle','dDesc','dUrl'].forEach(function(i){g(i).value=''});g('dFile').value='';g('dFileName').textContent='';
+    umsg('Uploaded. Thank you for putting your community on the map!');
+  }catch(e){umsg('Couldn’t upload: '+(e&&e.message||'error')+(file&&db?' You can host the file (Drive, GitHub, Zenodo) and paste the link instead.':''))}
+  g('dSubmit').disabled=false;
+};
+g('libFmt').onchange=drawLib;g('libQ').oninput=drawLib;
+
+route();modeText();drawAcct();initLib();
+if(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey)initFb().then(modeText).catch(function(){amsg('Could not load real sign-in. Using demo mode.')});
+})();
+</script>
+</body>
+</html>
