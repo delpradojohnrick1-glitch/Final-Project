@@ -154,21 +154,13 @@ footer{padding:36px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
 </div>
 
 <script>
-/* OPTIONAL: real sign-in. Paste your Firebase web config below to turn on real
-   Facebook, Gmail and SMS login, e.g. {apiKey:'…',authDomain:'…',projectId:'…',appId:'…'}
-   Enable the Facebook, Google and Phone providers in the Firebase console.
-   Leave it as null to use demo mode (sign-in is simulated on this device only). */
 var FIREBASE_CONFIG=null;
 
-/* OPTIONAL: Google satellite basemap for the previews. Create a Google Maps JavaScript API key
-   (console.cloud.google.com), restrict it to your website address, and paste it below.
-   Without a key the previews still work on a simple map without the satellite imagery. */
 var GOOGLE_MAPS_KEY=null;
 
 (function(){
 function g(i){return document.getElementById(i)}
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-/* dotted world map banner: each [start,end] is a run of land cells (5 degrees each), rows from 80N to 55S */
 var M=[[[12,21],[26,32],[40,45],[55,57]],[[10,21],[24,33],[40,42],[48,50],[54,70]],[[3,8],[9,24],[26,32],[39,45],[46,72]],[[2,24],[26,28],[31,33],[37,72]],[[2,24],[27,29],[35,35],[37,72]],[[9,24],[34,36],[38,68]],[[10,24],[25,26],[34,36],[36,66]],[[11,25],[34,66]],[[11,25],[34,65]],[[12,24],[33,38],[43,65]],[[12,23],[32,64]],[[13,18],[20,21],[32,63]],[[14,22],[32,47],[50,53],[56,58],[60,60]],[[17,19],[22,24],[32,47],[50,52],[56,58],[60,60]],[[19,25],[32,46],[50,52],[56,58],[60,61]],[[20,28],[34,45],[55,57],[58,60],[62,63]],[[20,29],[37,46],[55,57],[58,60],[62,65]],[[21,29],[38,46],[55,58],[62,66]],[[21,29],[39,46],[61,61],[63,66]],[[22,28],[39,46],[61,64]],[[22,28],[39,46],[58,66]],[[22,27],[39,44],[58,66]],[[22,26],[39,43],[58,66]],[[22,25],[40,42],[59,65],[71,71]],[[22,24],[65,65],[70,71]],[[22,23],[69,70]],[[21,23]],[[22,23]]];
 (function(){var h='';M.forEach(function(row,ri){row.forEach(function(rg){for(var c=rg[0];c<=rg[1];c++){var o=(c*7+ri*3)%11===0;h+='<circle cx="'+(c*10+5)+'" cy="'+(ri*10+5)+'" r="3.4" fill="'+(o?'#F58700':'#FFFFFF')+'" opacity="'+(o?1:.45)+'"/>'}})});g('wm').innerHTML=h})();
 var FORMATS=['KML','CSV','Shapefile (zip)','GeoTIFF','LAS/LAZ','GeoJSON','Other'];
@@ -176,7 +168,6 @@ var EXT={kml:'KML',kmz:'KML',csv:'CSV',zip:'Shapefile (zip)',shp:'Shapefile (zip
 FORMATS.forEach(function(f){var o=mk('option',null,f);g('dFmt').appendChild(o);g('libFmt').appendChild(o.cloneNode(true))});
 var all=mk('option',null,'All formats');all.value='';g('libFmt').insertBefore(all,g('libFmt').firstChild);g('libFmt').value='';
 
-/* ---------- tabs ---------- */
 var PAGES=['home','about','contribute','library','how'];
 function route(){
   var h=(location.hash||'').slice(1);if(PAGES.indexOf(h)<0)h='home';
@@ -187,7 +178,6 @@ function route(){
 window.addEventListener('hashchange',route);
 g('logo').onclick=function(){location.hash='home'};
 
-/* ---------- login / sign up ---------- */
 var user=null,fb=false,conf=null;
 try{user=JSON.parse(localStorage.getItem('mpsl_user')||'null')}catch(e){}
 function amsg(t){g('aMsg').textContent=t}
@@ -233,7 +223,6 @@ g('aVerify').onclick=async function(){
 g('mx').onclick=closeM;g('gateBtn').onclick=openM;
 g('modal').addEventListener('click',function(e){if(e.target===g('modal'))closeM()});
 
-/* ---------- map preview ---------- */
 var gmState=0,previews=[];
 function gmReady(){
   if(!GOOGLE_MAPS_KEY||gmState===-1)return Promise.resolve(false);
@@ -370,7 +359,6 @@ async function previewItem(x){
   }catch(e){pvD.hide();lm.textContent='Couldn’t preview this dataset here'+(x.kind==='link'?' (the website may block it). Use Open link instead.':': '+(e&&e.message||'error'))}
 }
 
-/* ---------- shared library ---------- */
 var inClaude=!!(window.claude&&claude.use),db=null,items=[],canAdmin=true,LS='mpsl_lib';
 function umsg(t){g('uMsg').textContent=t}
 function uid(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
@@ -442,3 +430,4 @@ if(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey)initFb().then(modeText).catch(functio
 </script>
 </body>
 </html>
+
